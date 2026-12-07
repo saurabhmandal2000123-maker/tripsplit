@@ -17,7 +17,7 @@ This file records architectural and product assumptions made autonomously during
    - String-to-minor-unit parsing uses strict regex + integer arithmetic; floating-point math is never used on money.
 
 4. **Deterministic Fair Remainder Distribution**
-   - For equal splits where `total_minor = base * n + r`, participants are sorted by `sha256(expenseId + ":" + memberId)` and the first `r` receive `+1` minor unit. This guarantees deterministic output across client/server and prevents any single member from always absorbing rounding remainders.
+   - For equal splits where `total_minor = base * n + r`, participants are sorted by `sha256(expenseId + memberId)` and the first `r` receive `+1` minor unit. This guarantees deterministic output across client/server and prevents any single member from always absorbing rounding remainders.
 
 5. **Day-Granularity Eligibility in Trip Timezone**
    - Join and leave timestamps (`joined_at`, `left_at`) are converted to `YYYY-MM-DD` strings in `trip.timezone` (default `Asia/Kolkata`) using `date-fns-tz`.
@@ -35,3 +35,6 @@ This file records architectural and product assumptions made autonomously during
 
 9. **Creator Join Timestamp**
    - When a trip is created with a `start_date` in the past (e.g., setting up an already-started trip), the creator's `joined_at` is anchored to `start_date 00:00:00` in `trip.timezone` so they are automatically eligible for Day 1 expenses. Members who join via `/join` always receive `joined_at = server now()`.
+
+10. **Shareable Read-Only Report Gate**
+    - The shareable read-only report (`/trip/[id]/report?code=<join_code>`) requires the trip's `join_code` in addition to the trip UUID, so anyone with the invite code can inspect the settled report without needing a write token, while UUIDs alone remain unenumerable.
