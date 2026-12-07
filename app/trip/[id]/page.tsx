@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { OverviewView } from "@/components/trip/overview-view";
+import { RouteView } from "@/components/trip/route-view";
 import { ExpensesView } from "@/components/trip/expenses-view";
 import { BalancesView } from "@/components/trip/balances-view";
 import { ExpenseSheet } from "@/components/trip/expense-sheet";
@@ -235,8 +236,16 @@ export default function TripWorkspacePage() {
         />
       )}
 
-      {(activeTab === "route" ||
-        activeTab === "people" ||
+      {activeTab === "route" && (
+        <RouteView
+          trip={trip}
+          me={me}
+          stops={snapshot.stops}
+          onMutated={handleMutated}
+        />
+      )}
+
+      {(activeTab === "people" ||
         activeTab === "analysis" ||
         activeTab === "settings") && (
         <Card className="rounded-2xl">
