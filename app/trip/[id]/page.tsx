@@ -13,6 +13,8 @@ import { OverviewView } from "@/components/trip/overview-view";
 import { RouteView } from "@/components/trip/route-view";
 import { ExpensesView } from "@/components/trip/expenses-view";
 import { BalancesView } from "@/components/trip/balances-view";
+import { PeopleView } from "@/components/trip/people-view";
+import { SettingsView } from "@/components/trip/settings-view";
 import { ExpenseSheet } from "@/components/trip/expense-sheet";
 import { ShareTripDialog } from "@/components/trip/share-trip-dialog";
 import { apiFetch, ApiClientError } from "@/lib/client/api";
@@ -245,12 +247,30 @@ export default function TripWorkspacePage() {
         />
       )}
 
-      {(activeTab === "people" ||
-        activeTab === "analysis" ||
-        activeTab === "settings") && (
+      {activeTab === "people" && (
+        <PeopleView
+          trip={trip}
+          members={members}
+          me={me}
+          onOpenShare={() => setShareOpen(true)}
+          onMutated={handleMutated}
+        />
+      )}
+
+      {activeTab === "settings" && (
+        <SettingsView
+          trip={trip}
+          me={me}
+          expenses={expenses}
+          onMutated={handleMutated}
+          onTripClosed={() => setActiveTab("analysis")}
+        />
+      )}
+
+      {activeTab === "analysis" && (
         <Card className="rounded-2xl">
           <CardContent className="p-8 text-center text-sm text-muted-foreground">
-            Section &ldquo;{activeTab}&rdquo; will be wired in the next phases.
+            Section &ldquo;analysis&rdquo; will be wired in Phase 7.
           </CardContent>
         </Card>
       )}
