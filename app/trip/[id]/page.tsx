@@ -14,6 +14,7 @@ import { RouteView } from "@/components/trip/route-view";
 import { ExpensesView } from "@/components/trip/expenses-view";
 import { BalancesView } from "@/components/trip/balances-view";
 import { PeopleView } from "@/components/trip/people-view";
+import { AnalysisView } from "@/components/trip/analysis-view";
 import { SettingsView } from "@/components/trip/settings-view";
 import { ExpenseSheet } from "@/components/trip/expense-sheet";
 import { ShareTripDialog } from "@/components/trip/share-trip-dialog";
@@ -268,11 +269,15 @@ export default function TripWorkspacePage() {
       )}
 
       {activeTab === "analysis" && (
-        <Card className="rounded-2xl">
-          <CardContent className="p-8 text-center text-sm text-muted-foreground">
-            Section &ldquo;analysis&rdquo; will be wired in Phase 7.
-          </CardContent>
-        </Card>
+        <AnalysisView
+          trip={trip}
+          members={members}
+          me={me}
+          expenses={expenses}
+          payments={settlement_payments}
+          onMutated={handleMutated}
+          onRequestCloseTrip={() => setActiveTab("settings")}
+        />
       )}
 
       <ExpenseSheet
