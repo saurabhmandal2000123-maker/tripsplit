@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Compass, MapPin, Receipt, Scale, Sparkles, ArrowRight } from "lucide-react";
 import { BrandLogo, ThemeToggle } from "@/components/layout/app-shell";
+import { RecentTrips } from "@/components/trip/recent-trips";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -93,6 +94,8 @@ export default function LandingPage() {
             </CardContent>
           </Card>
         </section>
+
+        <RecentTrips />
       </main>
 
       <footer className="border-t border-border py-6 text-center text-xs text-muted-foreground">

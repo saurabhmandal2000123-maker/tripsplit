@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Share2, WifiOff } from "lucide-react";
+import { RefreshCw, Share2, WifiOff } from "lucide-react";
 import { AppShell, type TripTab } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,6 +18,7 @@ import { AnalysisView } from "@/components/trip/analysis-view";
 import { SettingsView } from "@/components/trip/settings-view";
 import { ExpenseSheet } from "@/components/trip/expense-sheet";
 import { ShareTripDialog } from "@/components/trip/share-trip-dialog";
+import { useTripSync } from "@/hooks/use-trip-sync";
 import { apiFetch, ApiClientError } from "@/lib/client/api";
 import {
   getTripToken,
@@ -79,6 +80,14 @@ export default function TripWorkspacePage() {
   const handleMutated = React.useCallback(() => {
     void queryClient.invalidateQueries({ queryKey: ["trip", tripId] });
   }, [queryClient, tripId]);
+
+  const { isOnline, checkNow } = useTripSync({
+    tripId,
+    currentRevision: snapshot?.trip.revision,
+    myMemberId: snapshot?.me?.id,
+    enabled: Boolean(snapshot && hasToken),
+    onRevisionChanged: handleMutated,
+  });
 
   if (!hasToken) {
     return (
@@ -177,20 +186,32 @@ export default function TripWorkspacePage() {
         setExpenseSheetOpen(true);
       }}
       headerActions={
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={() => setShareOpen(true)}
-          className="h-9 rounded-xl text-xs font-semibold"
-        >
-          <Share2 className="size-3.5 mr-1.5" />
-          <span className="hidden sm:inline">Invite</span>
-          <span className="font-mono ml-1">{trip.join_code}</span>
-        </Button>
+        <div className="flex items-center gap-1.5">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            aria-label="Sync trip now"
+            onClick={() => void checkNow().then(() => refetch())}
+            className="size-9 rounded-xl"
+          >
+            <RefreshCw className="size-4 text-muted-foreground" />
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => setShareOpen(true)}
+            className="h-9 rounded-xl text-xs font-semibold"
+          >
+            <Share2 className="size-3.5 mr-1.5" />
+            <span className="hidden sm:inline">Invite</span>
+            <span className="font-mono ml-1">{trip.join_code}</span>
+          </Button>
+        </div>
       }
       banner={
-        isOfflineFallback ? (
+        !isOnline || isOfflineFallback ? (
           <div className="bg-warning/15 border-b border-warning/30 px-4 py-2 text-xs font-medium text-warning flex items-center justify-center gap-2">
             <WifiOff className="size-3.5" />
             Offline — showing last synced data
