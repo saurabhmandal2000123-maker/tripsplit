@@ -32,3 +32,6 @@ This file records architectural and product assumptions made autonomously during
 
 8. **Atomic Multi-Row Writes via PL/pgSQL RPCs**
    - Expense saves, stop saves/moves/deletes, and revision increments execute inside PostgreSQL `plpgsql` functions (`supabase/schema.sql`) so `trips.revision`, `version` checks, child rows (`expense_shares`), and `activity_log` entries commit atomically or fail with explicit error codes (`CONFLICT` -> HTTP 409).
+
+9. **Creator Join Timestamp**
+   - When a trip is created with a `start_date` in the past (e.g., setting up an already-started trip), the creator's `joined_at` is anchored to `start_date 00:00:00` in `trip.timezone` so they are automatically eligible for Day 1 expenses. Members who join via `/join` always receive `joined_at = server now()`.
