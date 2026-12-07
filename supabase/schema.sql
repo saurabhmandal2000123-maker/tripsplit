@@ -177,8 +177,8 @@ begin
   v_trip_id := (p_payload->>'trip_id')::uuid;
   v_actor_id := (p_payload->>'actor_id')::uuid;
 
-  if v_id is null then
-    v_id := gen_random_uuid();
+  if p_expected_version is null then
+    v_id := coalesce(v_id, gen_random_uuid());
     insert into public.expenses (
       id, trip_id, title, amount_minor, category, expense_date,
       payer_id, split_type, is_fixed_cost, notes, receipt_url, created_by
@@ -338,8 +338,8 @@ begin
   v_trip_id := (p_payload->>'trip_id')::uuid;
   v_actor_id := nullif(p_payload->>'actor_id', '')::uuid;
 
-  if v_id is null then
-    v_id := gen_random_uuid();
+  if p_expected_version is null then
+    v_id := coalesce(v_id, gen_random_uuid());
     insert into public.stops (
       id, trip_id, kind, name, lat, lng, position,
       arrival_at, departure_at, stay_minutes, notes, mode_to_next, updated_by
