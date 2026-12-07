@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Compass, MapPin, Receipt, Scale, Sparkles, ArrowRight } from "lucide-react";
 import { BrandLogo, ThemeToggle } from "@/components/layout/app-shell";
 import { RecentTrips } from "@/components/trip/recent-trips";
+import { TryDemoButton } from "@/components/trip/demo-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -46,6 +47,7 @@ export default function LandingPage() {
             and minimal settlement transfers.
           </p>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
+            <TryDemoButton />
             <Link
               href="/create"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-base font-semibold text-primary-foreground shadow-sm hover:bg-primary/90 transition-colors"

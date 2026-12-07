@@ -18,6 +18,7 @@ import { AnalysisView } from "@/components/trip/analysis-view";
 import { SettingsView } from "@/components/trip/settings-view";
 import { ExpenseSheet } from "@/components/trip/expense-sheet";
 import { ShareTripDialog } from "@/components/trip/share-trip-dialog";
+import { StopSuggestionsPanel } from "@/components/trip/stop-suggestions-panel";
 import { useTripSync } from "@/hooks/use-trip-sync";
 import { apiFetch, ApiClientError } from "@/lib/client/api";
 import {
@@ -266,6 +267,9 @@ export default function TripWorkspacePage() {
           me={me}
           stops={snapshot.stops}
           onMutated={handleMutated}
+          renderStopExtra={(stop) => (
+            <StopSuggestionsPanel tripId={trip.id} stopId={stop.id} />
+          )}
         />
       )}
 

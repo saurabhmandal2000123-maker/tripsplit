@@ -13,6 +13,10 @@ export const metadata: Metadata = {
   title: "TripSplit — Collaborative Group Trip Planner & Smart Settlement",
   description:
     "Plan multi-stop group trips, track shared expenses with late-joiner fairness, and settle with minimal transfers.",
+  icons: {
+    icon: "/icon.svg",
+    apple: "/icon.svg",
+  },
 };
 
 export const viewport: Viewport = {
