@@ -3,7 +3,7 @@
 > **GDG IIT Patna x Hack2Skill Hackathon Project** — Collaborative Group Trip Planner with Multi-Stop Routes, Late-Joiner-Aware Expense Splitting, and Optimal Debt Settlement.
 
 - **Live Deployment:** `https://your-tripsplit-deployment.vercel.app` *(update after deploying to Vercel)*
-- **GitHub Repository:** `https://github.com/your-username/tripsplit` *(update with your repo URL)*
+- **GitHub Repository:** https://github.com/saurabhmandal2000123-maker/tripsplit
 
 ---
 
